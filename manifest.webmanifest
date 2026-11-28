@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Verkehrsmeldungen – Feuerwehr St. Pölten Stadt",
+  "short_name": "Verkehrsmeldungen",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07152f",
+  "theme_color": "#07152f",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
