@@ -93,7 +93,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="manifest" href="./manifest.webmanifest">
   <style>
-    #installTrafficApp { position:fixed; right:12px; bottom:12px; z-index:2; border:1px solid #00eaff66; border-radius:8px; background:#07152fe8; color:#d9faff; padding:8px 12px; font:600 12px Arial,sans-serif; cursor:pointer; }
+    #installTrafficApp { position:fixed; right:12px; top:12px; z-index:2147483647; border:1px solid #00eaff66; border-radius:8px; background:#07152fe8; color:#d9faff; padding:8px 12px; font:600 12px Arial,sans-serif; cursor:pointer; }
     #installTrafficApp[hidden] { display:none; }
     @media (display-mode:standalone), (display-mode:fullscreen) { #installTrafficApp { display:none; } }
   </style>
@@ -268,13 +268,13 @@
     checkGlobalFallbackStatus();
   </script>
 
-  <button id="installTrafficApp" type="button" hidden>↓ Als App installieren</button>
+  <button id="installTrafficApp" type="button">↓ Als App installieren</button>
   <script>
     (() => {
       const button = document.getElementById('installTrafficApp');
       let promptEvent = null;
       const standalone = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
-      const refresh = () => { button.hidden = standalone() || new URLSearchParams(location.search).has('debug'); };
+      const refresh = () => { button.hidden = standalone(); };
       window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); promptEvent = event; refresh(); });
       window.addEventListener('appinstalled', () => { promptEvent = null; button.hidden = true; });
       button.addEventListener('click', async () => {
