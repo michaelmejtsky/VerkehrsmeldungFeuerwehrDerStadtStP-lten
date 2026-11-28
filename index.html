@@ -89,6 +89,14 @@
       font-family: Consolas, monospace; word-break: break-all;
     }
   </style>
+  <meta name="theme-color" content="#07152f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <style>
+    #installTrafficApp { position:fixed; right:12px; bottom:12px; z-index:2; border:1px solid #00eaff66; border-radius:8px; background:#07152fe8; color:#d9faff; padding:8px 12px; font:600 12px Arial,sans-serif; cursor:pointer; }
+    #installTrafficApp[hidden] { display:none; }
+    @media (display-mode:standalone), (display-mode:fullscreen) { #installTrafficApp { display:none; } }
+  </style>
 </head>
 
 <body>
@@ -260,5 +268,29 @@
     checkGlobalFallbackStatus();
   </script>
 
+  <button id="installTrafficApp" type="button" hidden>↓ Als App installieren</button>
+  <script>
+    (() => {
+      const button = document.getElementById('installTrafficApp');
+      let promptEvent = null;
+      const standalone = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+      const refresh = () => { button.hidden = standalone() || new URLSearchParams(location.search).has('debug'); };
+      window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); promptEvent = event; refresh(); });
+      window.addEventListener('appinstalled', () => { promptEvent = null; button.hidden = true; });
+      button.addEventListener('click', async () => {
+        if (promptEvent) {
+          const event = promptEvent; promptEvent = null;
+          try { await event.prompt(); const result = await event.userChoice; if (result.outcome === 'accepted') button.hidden = true; } catch (_) { refresh(); }
+          return;
+        }
+        if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+          alert('In Safari: Teilen → Zum Home-Bildschirm → Hinzufügen.');
+        } else {
+          alert('Öffne das Browsermenü und wähle „App installieren“, „Seite als App installieren“ oder „Zum Startbildschirm hinzufügen“, sofern verfügbar.');
+        }
+      });
+      refresh();
+    })();
+  </script>
 </body>
 </html>
